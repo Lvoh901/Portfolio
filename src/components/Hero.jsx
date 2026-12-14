@@ -20,7 +20,7 @@ const Hero = () => {
       />
 
       <div className="relative mx-auto max-w-6xl px-6 pb-24 pt-28 lg:px-8 lg:pt-36">
-        <div className="grid items-center gap-14 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
+        <div className="grid gap-14 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
           <div>
             <div className="reveal flex flex-wrap items-center gap-x-3 gap-y-2">
               <span className="relative flex h-1.5 w-1.5">
@@ -154,19 +154,18 @@ const Hero = () => {
             </section>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[380px] lg:max-w-[420px]">
-            <div className="absolute -inset-3 rounded-full border border-line" />
-            <div className="absolute -inset-6 rounded-full border border-line/60" />
+          <div className="mx-auto w-full max-w-[380px] lg:max-w-[420px] flex flex-col gap-2">
             <Image
               src={hero.portraitUrl || "/profile0.png"}
               alt="Portrait of Elvis Odhiambo"
-              className="relative aspect-square w-full rounded-full object-cover"
+              className="aspect-square w-full rounded-full object-cover border border-line p-2"
               priority
               width={420}
               height={420}
               sizes="(max-width: 768px) 420px, 380px"
             />
-            <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap border border-line bg-paper px-4 py-2 text-[11px] uppercase tracking-[0.16em] shadow-sm flex gap-3 items-center font-bold">
+
+            <div className="whitespace-nowrap border border-line bg-paper px-4 py-2 text-[11px] uppercase tracking-[0.16em] shadow-sm flex gap-3 items-center justify-center font-bold">
               Developer <div className="bg-accent w-2 h-2 rounded-full" />{" "}
               Designer <div className="bg-accent w-2 h-2 rounded-full" />{" "}
               Builder

@@ -75,7 +75,7 @@ const Navigation = () => {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper/90 backdrop-blur-md">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-black">
         <div className="mx-auto flex h-[72px] max-w-6xl items-center justify-between gap-4 px-5 sm:px-6 lg:px-8">
           <Link
             href="/"
@@ -83,15 +83,12 @@ const Navigation = () => {
             className="flex min-w-0 items-center gap-3"
             aria-label="Elvis Odhiambo — home"
           >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center bg-accent font-serif text-lg leading-none text-ink hover:rounded-full">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center bg-accent font-serif text-lg leading-none text-ink rounded-full">
               EO
             </span>
-            <span className="hidden min-w-0 flex-col leading-tight sm:flex">
-              <span className="truncate text-sm font-semibold tracking-tight">
+            <span className="hidden min-w-0 flex-col leading-tight sm:flex text-white">
+              <span className="truncate text-sm font-bold tracking-tight uppercase">
                 Elvis Odhiambo
-              </span>
-              <span className="hidden text-[11px] uppercase font-medium tracking-[0.16em] md:block">
-                Developer &amp; Designer
               </span>
             </span>
           </Link>
@@ -102,8 +99,8 @@ const Navigation = () => {
                 key={link.label}
                 href={link.to}
                 onClick={() => followHash(link.to)}
-                className={`whitespace-nowrap text-[12px] font-medium uppercase tracking-[0.14em] transition-colors hover:text-ink ${
-                  isActive(link.to) ? "text-ink" : "text-muted"
+                className={`whitespace-nowrap text-[12px] font-medium uppercase tracking-[0.14em] transition-colors hover:text-accent hover:font-bold ${
+                  isActive(link.to) ? "text-accent" : "text-paper/80"
                 }`}
               >
                 {link.label}
@@ -111,15 +108,15 @@ const Navigation = () => {
             ))}
           </nav>
 
-          <div className="hidden items-center gap-6 lg:flex">
-            <span className="hidden items-center gap-2 whitespace-nowrap text-[11px] uppercase tracking-[0.14em] font-bold xl:flex">
-              <span className="h-2 w-2 rounded-full bg-accent animate-ping [animation-duration:2s] border" />
+          <div className="hidden items-center gap-2 lg:flex">
+            <span className="hidden items-center gap-2 whitespace-nowrap text-[12px] uppercase tracking-[0.14em] font-bold xl:flex bg-accent text-black px-5 py-2.5">
               Available
             </span>
+
             <Link
               href="/#contact"
               onClick={() => followHash("/#contact")}
-              className="group inline-flex items-center gap-2 whitespace-nowrap bg-ink px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-paper transition-colors hover:bg-accent hover:text-ink"
+              className="group inline-flex items-center gap-2 whitespace-nowrap bg-ink px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-paper transition-colors hover:bg-accent hover:text-ink border border-accent"
             >
               Start a project
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

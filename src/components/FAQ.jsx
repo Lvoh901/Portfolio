@@ -10,7 +10,7 @@ const FaqItem = ({ item, index }) => {
   return (
     <div
       key={item.q}
-      className="border-b border-line/50 last:border-0"
+      className="border-b border-accent/50 last:border-0"
       style={{ animationDelay: `${0.1 + index * 0.05}s` }}
     >
       <button
@@ -19,9 +19,7 @@ const FaqItem = ({ item, index }) => {
         aria-expanded={open}
         aria-controls={`faq-panel-${index}`}
       >
-        <span className="text-[15px] font-bold cursor-pointer leading-relaxed">
-          {item.q}
-        </span>
+        <p className="font-bold cursor-pointer leading-relaxed">{item.q}</p>
         <ChevronDown
           className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
             open ? "rotate-180" : ""
@@ -36,7 +34,7 @@ const FaqItem = ({ item, index }) => {
           transition: "max-height 0.3s ease-out",
         }}
       >
-        <p className="pb-4 text-[14px] leading-relaxed font-medium">{item.a}</p>
+        <p className="pb-4 leading-relaxed text-gray-700">{item.a}</p>
       </div>
     </div>
   );

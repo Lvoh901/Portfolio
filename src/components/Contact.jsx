@@ -1,7 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useState } from "react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
@@ -20,20 +19,10 @@ const initialForm = {
 };
 
 const Contact = () => {
-  const { content, projects } = useContent();
+  const { content } = useContent();
   const { contact, services } = content;
-  const searchParams = useSearchParams();
   const [form, setForm] = useState(initialForm);
   const [sending, setSending] = useState(false);
-
-  const projectId = searchParams?.get("project") || null;
-  const selectedProject = useMemo(
-    () =>
-      projects.find(
-        (project) => project.id === projectId || project.slug === projectId,
-      ),
-    [projects, projectId],
-  );
 
   const projectTypes = [
     ...(services?.items || []).map((item) => item.title),
@@ -61,8 +50,6 @@ const Contact = () => {
           budget: form.budget,
           timeline: form.timeline,
           message: form.message,
-          projectId: selectedProject?.id || null,
-          source: selectedProject ? "project" : "contact",
         }),
       });
 
@@ -102,30 +89,26 @@ const Contact = () => {
                 className="group flex items-center justify-between gap-4 bg-paper px-5 py-4 transition-colors hover:bg-paper-2"
               >
                 <span className="flex items-center gap-3">
-                  <Mail className="h-4 w-4 text-accent" />
-                  <span className="text-[14px] font-medium">
-                    {contact.email}
-                  </span>
+                  <Mail className="h-4 w-4" />
+                  <span className="text-[14px] font-bold">{contact.email}</span>
                 </span>
-                <ArrowUpRight className="h-4 w-4 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                <ArrowUpRight className="h-4 w-4 text-muted hover:text-accent transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </a>
               <a
                 href={`tel:${String(contact.phone).replace(/[^+\d]/g, "")}`}
                 className="group flex items-center justify-between gap-4 bg-paper px-5 py-4 transition-colors hover:bg-paper-2"
               >
                 <span className="flex items-center gap-3">
-                  <Phone className="h-4 w-4 text-accent" />
-                  <span className="text-[14px] font-medium">
-                    {contact.phone}
-                  </span>
+                  <Phone className="h-4 w-4" />
+                  <span className="text-[14px] font-bold">{contact.phone}</span>
                 </span>
-                <span className="text-[12px] font-medium uppercase tracking-[0.14em]">
+                <span className="text-[12px] font-bold uppercase tracking-[0.14em]">
                   {contact.hours}
                 </span>
               </a>
               <div className="flex items-center gap-3 bg-paper px-5 py-4">
-                <MapPin className="h-4 w-4 text-accent" />
-                <span className="text-[14px] font-medium">
+                <MapPin className="h-4 w-4" />
+                <span className="text-[14px] font-bold">
                   {contact.location}
                 </span>
               </div>
@@ -169,16 +152,6 @@ const Contact = () => {
           </div>
 
           <div className="border border-line bg-paper-2/40 p-6 sm:p-8">
-            {selectedProject && (
-              <p className="mb-5 border-l-2 border-accent bg-paper px-4 py-3 text-[12px] text-muted">
-                Enquiry about{" "}
-                <span className="font-semibold text-ink">
-                  {selectedProject.title}
-                </span>{" "}
-                — it will be filed with that project.
-              </p>
-            )}
-
             <form onSubmit={handleSubmit} className="flex flex-col gap-5">
               <div className="grid gap-5 sm:grid-cols-2">
                 <label className="flex flex-col gap-2">
@@ -265,14 +238,10 @@ const Contact = () => {
                     className="appearance-none border border-line bg-paper px-4 py-3 text-[14px] text-ink focus:border-ink focus:outline-none focus:ring-0"
                   >
                     <option value="">Not specified</option>
-                    <option value="under-5000">Under $5,000 / KES 650k</option>
-                    <option value="5000-15000">
-                      $5,000–$15,000 / KES 650k–2M
-                    </option>
-                    <option value="15000-50000">
-                      $15,000–$50,000 / KES 2M–6.5M
-                    </option>
-                    <option value="over-50000">Over $50,000 / KES 6.5M</option>
+                    <option value="under-50000">Under Ksh 50K</option>
+                    <option value="60000-100000">Ksh 60 - 100K</option>
+                    <option value="120000-150000">Ksh 120 – 150K</option>
+                    <option value="over-160000">Over Ksh 160K</option>
                   </select>
                 </label>
 
